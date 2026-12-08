@@ -2,12 +2,19 @@
 	"schemaVersion": 1,
 	"id": "skybender-anglesnap",
 	"version": "${version}",
-	"name": "Skybender AngleSnap",
-	"description": "Client /skybend command that encodes nuke origin/target and plays the Scarpet look sequence",
-	"authors": ["Skybender"],
+	"name": "Orbital Skybender (Fishing Rod)",
+	"description": "Client-side fire control for Cubicmetre's Orbital Skybender. Automatically snaps head angles to fire when reeling in a fishing rod named 'nuke' or 'strike', or via /skybend.",
+	"authors": [
+		"cubicmetre",
+		"mik_ibrahim"
+	],
+	"contact": {
+		"sources": "https://github.com/your-username/your-repo",
+		"issues": "https://github.com/your-username/your-repo/issues"
+	},
 	"license": "GPL-3.0-only",
 	"icon": "assets/skybender-anglesnap/icon.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
 		"main": ["com.skybender.anglesnap.SkybenderAnglesnap"],
 		"client": ["com.skybender.anglesnap.client.SkybenderAnglesnapClient"]
