@@ -70,6 +70,36 @@ public final class SkybendCommands {
 	 * @param fire       true = run sequence + countdown; false = time only
 	 * @param useLookRay true = resolve target from look ray; false = use tx/tz args
 	 */
+
+	public static void fireAt(int tx, int tz) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (player == null) {
+			return;
+		}
+		if (!SkybendSettings.isSet()) {
+			OverlayMessage.show(player, Component.literal("No settings — use /skybend set <n> <ox> <oz> first"));
+			return;
+		}
+		if (SequencePlayer.isActive()) {
+			return;
+		}
+
+		int n = SkybendSettings.nukeSize();
+		int ox = SkybendSettings.originX();
+		int oz = SkybendSettings.originZ();
+
+		SkybendEncoder.EncodeResult encoded = SkybendEncoder.encode(n, ox, oz, tx, tz);
+		int eta = SkybenderTiming.predictTime(n, encoded.machineX(), encoded.machineZ());
+
+		OverlayMessage.show(player, Component.literal(
+			"Time Estimate: " + EtaCountdown.formatHms((eta + 19) / 20)
+		));
+
+		SequencePlayer.start(SkybendSequence.build(encoded.hexDigits()));
+		EtaCountdown.start(eta);
+	}
+
+	
 	private static int timeOrFire(CommandContext<FabricClientCommandSource> ctx, boolean fire, boolean useLookRay) {
 		if (!SkybendSettings.isSet()) {
 			ctx.getSource().sendError(Component.literal("No settings — use /skybend set <n> <ox> <oz> first"));
