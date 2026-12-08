@@ -3,6 +3,7 @@ name: Build all Minecraft targets
 on:
   pull_request:
   push:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,5 +23,5 @@ jobs:
         with:
           name: skybender-anglesnap-jars
           path: |
-            mc*/build/libs/*.jar
-            !mc*/build/libs/*-sources.jar
+            targets/mc*/build/libs/*.jar
+            !targets/mc*/build/libs/*-sources.jar
