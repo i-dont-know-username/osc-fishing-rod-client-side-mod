@@ -9,6 +9,7 @@ public class SkybenderAnglesnapClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		SkybendCommands.register();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			FishingRodTrigger.onClientTick(client);
 			SequencePlayer.onClientTick(client);
 			EtaCountdown.onClientTick(client);
 		});
